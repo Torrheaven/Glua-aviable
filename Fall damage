@@ -1,0 +1,18 @@
+hook.Add("Think", "FallDamageDamage", function()
+    for _, ply in ipairs(player.GetAll()) do
+        if ply:Alive() and not ply:IsOnGround() then
+            -- Проверяем, что игрок находится в процессе падения
+            if not ply.LastFallTime or CurTime() - ply.LastFallTime > 0.1 then
+                -- Наносим урон
+                local damageInfo = DamageInfo()
+                damageInfo:SetDamage(79.9)
+                damageInfo:SetAttacker(nil) -- Можно указать источника урона, если нужно
+                damageInfo:SetDamageType(DMG_FALL)
+                ply:TakeDamageInfo(damageInfo)
+                
+                -- Запоминаем время, чтобы не наносить урон каждую секунду
+                ply.LastFallTime = CurTime()
+            end
+        end
+    end
+end)
